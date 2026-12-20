@@ -1,6 +1,7 @@
 //
 // Created by nguyentuan on 21/12/2026.
-//#include <iostream>
+//
+#include <iostream>
 #include <vector>
 #include <sstream>
 #include <cstring>
@@ -30,9 +31,51 @@ void input()
 }
 void BFS(int u)
 {
-
+        queue<int>q;
+        q.push(u);
+        visited[u] = true;
+        while (!q.empty())
+        {
+            int v = q.front();
+            q.pop();
+            for (int i =0 ; i < adj[v].size();i++)
+            {
+                int o = adj[v][i];
+                if (visited[o] == false)
+                {
+                    q.push(o);
+                    par[o] = v;
+                    visited[o] = true;
+                }
+            }
+        }
 }
 int main()
 {
-
+    int t;
+    cin >> t;
+    while (t--)
+        {
+            input();
+        BFS(a);
+        if (visited[b] == false)
+        {
+            cout << -1 << endl;
+        }
+        else
+        {
+            vector<int>res;
+            for (int i = b; i != a; i = par[i])
+            {
+                res.push_back(i);
+            }
+            res.push_back(a);
+            reverse(res.begin(), res.end());
+            for (int i = 0 ; i < res.size();i++)
+            {
+                cout << res[i] << " ";
+            }
+            cout << endl;
+        }
+    }
 }
