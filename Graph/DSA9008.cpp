@@ -66,6 +66,7 @@ int main()
     {
         input();
         lien_thong();
-        cout << cnt << endl;
+        if (cnt == 1) cout << "YES" << endl;
+        else cout << "NO" << endl;
     }
 }
