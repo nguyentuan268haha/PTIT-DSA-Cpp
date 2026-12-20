@@ -38,7 +38,7 @@ void dfs(int u)
             int v = adj[u][i];
             if (visited[v] == false)
             {
-                par[v] = u;
+                par[v] = u; // lưu phần tử cha
                 dfs(v);
             }
         }
@@ -58,7 +58,7 @@ int main()
         else
         {
             vector<int>res;
-            for (int x = b; x != a; x = par[x])
+            for (int x = b; x != a; x = par[x]) // tìm phần tử cha
             {
                 res.push_back(x);
             }
