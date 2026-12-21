@@ -5,21 +5,34 @@
 #include <vector>
 #include <sstream>
 #include <cstring>
+#include<queue>
+#include <stdbool.h>
 using namespace std;
 int n,k;
 vector<int>a[1005];
 int visited[1005];
-bool dfs(int i, int par)
+int par[1005];
+bool dfs(int i)
 {
-    visited[i] = true;
-    for (int j = 0; j < a[i].size();j++)
+    queue<int>q;
+    q.push(i);
+    visited[i] =  true;
+    par[i] = 0;
+    while (!q.empty())
     {
-        int v = a[i][j];
-        if (visited[v] == false)
+        int v = q.front();
+        q.pop();
+        for (int j = 0; j < a[v].size();j++)
         {
-            if (dfs(v, i)) return true;
+            int u = a[v][j];
+            if (visited[u] == false)
+            {
+                q.push(u);
+                visited[u] = true;
+                par[u] = v;
+            }
+            else if (u != par[v]) return true;
         }
-        else if (v != par) return true;
     }
     return false;
 }
@@ -41,12 +54,13 @@ int main()
             a[y].push_back(x);
         }
         memset(visited, false, sizeof(visited));
+        memset(par, 0, sizeof(par));
         bool ok = false;
         for (int i = 1; i <= n;i++)
         {
             if (visited[i] == false)
             {
-                if (dfs(i, 0))
+                if (dfs(i))
                 {
                     ok = true;
                     break;
