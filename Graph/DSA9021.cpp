@@ -24,15 +24,11 @@ int main()
     {
         for (int j = 1; j <= n;j++)
         {
-            if (a[i][j] && i < j)
+            if (a[i][j])
             {
-                adj.push_back(make_pair(i,j));
-            }
+               cout << j << " ";
+             }
         }
-    }
-    reverse(adj.begin(), adj.end());
-    for (int i = 0; i < adj.size(); i++)
-    {
-        cout << adj[i].first << " " << adj[i].second << endl;
+        cout << endl;
     }
 }
