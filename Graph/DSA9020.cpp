@@ -1,6 +1,12 @@
 //
 // Created by nguyentuan on 22/12/2026.
 //
+#include <iostream>
+#include <vector>
+#include <cstring>
+#include <math.h>
+#include <algorithm>
+using namespace std;
 int a[1005][1005];
 
 int main()
